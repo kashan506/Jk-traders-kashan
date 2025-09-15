@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JK Traders</title>
+<style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; }
+    header { background:#333; color:white; padding:15px; text-align:center; }
+    .search-bar { display:flex; justify-content:center; margin:15px 0; }
+    .search-bar input { width:60%; padding:10px; border-radius:5px 0 0 5px; border:1px solid #ccc; }
+    .search-bar button { padding:10px 15px; border:none; background:#333; color:white; border-radius:0 5px 5px 0; cursor:pointer; }
+    .search-bar button:hover { background:#555; }
+    .categories { display:flex; justify-content:center; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+    .categories button { padding:10px 15px; cursor:pointer; border:none; background:#666; color:white; border-radius:5px; }
+    .categories button:hover { background:#444; }
+    .products { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:20px; padding:20px; }
+    .product { background:white; padding:15px; border-radius:10px; text-align:center; box-shadow:0 0 5px rgba(0,0,0,0.2); }
+    .product img { width:100%; height:150px; object-fit:cover; border-radius:10px; }
+    .product h3 { margin:10px 0 5px; }
+    .product p { margin:5px 0; font-weight:bold; }
+    .product button { padding:10px; background:#25D366; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:bold; }
+    .product button:hover { background:#128C7E; }
+    footer { text-align:center; padding:15px; background:#333; color:white; margin-top:20px; }
+    @media(max-width:600px) { .search-bar input { width:70%; } }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>JK Traders</h1>
+</header>
+
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <button onclick="searchProducts()">Search</button>
+</div>
+
+<div class="categories">
+    <button onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('Smoke')">Smoke</button>
+    <button onclick="filterCategory('Clothing')">Clothing</button>
+    <button onclick="filterCategory('Shoes')">Shoes</button>
+    <button onclick="filterCategory('Food')">Food</button>
+</div>
+
+<section class="products" id="productsContainer"></section>
+
+<footer>
+    &copy; 2025 JK Traders
+</footer>
+
+<script>
+const products = [
+    {name:"Vape Device", price:500, category:"Smoke", image:"https://via.placeholder.com/200x150"},
+    {name:"E-Liquid", price:200, category:"Smoke", image:"https://via.placeholder.com/200x150"},
+    {name:"T-Shirt", price:150, category:"Clothing", image:"https://via.placeholder.com/200x150"},
+    {name:"Jeans", price:350, category:"Clothing", image:"https://via.placeholder.com/200x150"},
+    {name:"Running Shoes", price:700, category:"Shoes", image:"https://via.placeholder.com/200x150"},
+    {name:"Sneakers", price:650, category:"Shoes", image:"https://via.placeholder.com/200x150"},
+    {name:"Chips", price:50, category:"Food", image:"https://via.placeholder.com/200x150"},
+    {name:"Chocolate", price:40, category:"Food", image:"https://via.placeholder.com/200x150"}
+];
+
+function displayProducts(productsList){
+    const container = document.getElementById('productsContainer');
+    container.innerHTML = '';
+    productsList.forEach(product=>{
+        const div = document.createElement('div');
+        div.className='product';
+        div.innerHTML=`
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p>R${product.price}</p>
+            <button onclick="orderWhatsApp('${product.name}', ${product.price})">Order via WhatsApp</button>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function filterCategory(category){
+    if(category==='All') displayProducts(products);
+    else displayProducts(products.filter(p=>p.category===category));
+}
+
+function searchProducts(){
+    const query=document.getElementById('searchInput').value.toLowerCase();
+    displayProducts(products.filter(p=>p.name.toLowerCase().includes(query)));
+}
+
+function orderWhatsApp(name, price){
+    const message=`Hello! I want to order: ${name} - R${price}`;
+    // Replace 27792082608 with your WhatsApp number
+    const whatsappURL=`https://wa.me/27792082608?text=${encodeURIComponent(message)}`;
+    window.open(whatsappURL,'_blank');
+}
+
+// Display all products on page load
+displayProducts(products);
+</script>
+
+</body>
+</html>
